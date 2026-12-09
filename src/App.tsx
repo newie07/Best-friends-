@@ -5,7 +5,7 @@
 
 import React, { useState, useEffect, useRef } from 'react';
 import confetti from 'canvas-confetti';
-import { Sparkles, PhoneCall, ShieldAlert, HeartHandshake, Award } from 'lucide-react';
+import { Sparkles, PhoneCall, ShieldAlert, HeartHandshake, Award, ArrowLeft } from 'lucide-react';
 
 const FUNNY_MESSAGES = [
   "Choose wisely",
@@ -161,6 +161,15 @@ export default function App() {
         <div className="flex items-center gap-2 bg-white/80 backdrop-blur-md px-4 py-2 rounded-full shadow-sm border border-pink-200">
           <span className="font-bold text-pink-600 text-sm sm:text-base">From New World ❤️</span>
         </div>
+        {hasSaidYes && (
+          <button
+            onClick={() => setHasSaidYes(false)}
+            className="p-2.5 rounded-full bg-white/80 backdrop-blur-md text-pink-600 hover:bg-white shadow-sm border border-pink-200 transition-all active:scale-95 cursor-pointer z-30"
+            title="Go back"
+          >
+            <ArrowLeft className="w-5 h-5" />
+          </button>
+        )}
       </header>
 
       {/* Main Content Container */}
